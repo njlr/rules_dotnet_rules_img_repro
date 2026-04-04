@@ -1,3 +1,4 @@
+load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
 load(
     "@rules_dotnet//dotnet:defs.bzl",
     "fsharp_binary",
@@ -18,11 +19,53 @@ fsharp_binary(
     ],
 )
 
+publish_binary(
+    name = "app_publish_linux_amd64",
+    binary = ":app",
+    self_contained = True,
+    target_framework = "net8.0",
+    runtime_identifier = "linux-x64",
+)
+
+copy_to_directory(
+    name = "app_publish_linux_amd64_dir",
+    srcs = [ ":app_publish_linux_amd64" ],
+    include_srcs_patterns = [ "app_publish_linux_amd64/publish/linux-x64/**/*" ],
+    replace_prefixes = { "app_publish_linux_amd64/publish/linux-x64": "" },
+)
+
+publish_binary(
+    name = "app_publish_linux_arm64",
+    binary = ":app",
+    self_contained = True,
+    target_framework = "net8.0",
+    runtime_identifier = "linux-arm64",
+)
+
+copy_to_directory(
+    name = "app_publish_linux_arm64_dir",
+    srcs = [ ":app_publish_linux_arm64" ],
+    include_srcs_patterns = [ "app_publish_linux_arm64/publish/linux-arm64/**/*" ],
+    replace_prefixes = { "app_publish_linux_arm64/publish/linux-arm64": "" },
+)
+
+config_setting(
+  name = "is_arm64",
+  constraint_values = [
+    "@platforms//cpu:aarch64",
+  ],
+)
+
 image_layer(
     name = "app_layer",
-    srcs = {
-        "/app": ":app",
-    },
+    srcs = select({
+        ":is_arm64": {
+            "/opt/": ":app_publish_linux_arm64_dir",
+        },
+        "//conditions:default": {
+            "/opt/": ":app_publish_linux_amd64_dir",
+        },
+    }),
 )
 
 image_manifest(
@@ -31,7 +74,7 @@ image_manifest(
     layers = [
         ":app_layer",
     ],
-    entrypoint = ["/app"],
+    entrypoint = [ "/opt/app" ],
 )
 
 platform(
