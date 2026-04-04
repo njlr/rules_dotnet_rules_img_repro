@@ -1,0 +1,10 @@
+build --sandbox_default_allow_network=false
+test --incompatible_exclusive_test_sandboxed
+build --remote_local_fallback
+build --incompatible_strict_action_env
+
+# Load any settings & overrides specific to the current user.
+# This file should appear in `.gitignore` so that settings are not shared with team members. This
+# should be last statement in this config so the user configuration is able to overwrite flags from
+# this file. See https://bazel.build/configure/best-practices#bazelrc-file.
+try-import %workspace%/user.bazelrc

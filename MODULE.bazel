@@ -1,0 +1,22 @@
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_dotnet", version = "0.21.5")
+bazel_dep(name = "rules_img", version = "0.3.5")
+
+dotnet = use_extension("@rules_dotnet//dotnet:extensions.bzl", "dotnet")
+dotnet.toolchain(dotnet_version = "8.0.200")
+use_repo(dotnet, "dotnet_toolchains")
+
+register_toolchains("@dotnet_toolchains//:all")
+
+paket_main_extension = use_extension(":paket.main_extension.bzl", "main_extension")
+use_repo(paket_main_extension, "paket.main")
+
+pull = use_repo_rule("@rules_img//img:pull.bzl", "pull")
+
+pull(
+    name = "dotnet_runtime",
+    digest = "sha256:b473b5d596c09fd55bb41f615623d349712013c1c6f4dfff9db741ac8dff36ec",
+    registry = "mcr.microsoft.com",
+    repository = "dotnet/runtime",
+    tag = "8.0",
+)
