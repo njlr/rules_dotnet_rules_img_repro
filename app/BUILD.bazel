@@ -28,7 +28,6 @@ image_layer(
 image_manifest(
     name = "image",
     base = "@dotnet_runtime",
-    platform = ":linux_arm64",
     layers = [
         ":app_layer",
     ],
