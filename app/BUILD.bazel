@@ -18,6 +18,12 @@ fsharp_binary(
     ],
 )
 
+publish_binary(
+    name = "app_published",
+    binary = ":app",
+    target_framework = "net8.0",
+)
+
 image_layer(
     name = "app_layer",
     srcs = {
