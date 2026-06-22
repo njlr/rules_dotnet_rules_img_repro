@@ -2,6 +2,12 @@ bazel_dep(name = "platforms", version = "1.0.0")
 bazel_dep(name = "rules_dotnet", version = "0.21.5")
 bazel_dep(name = "rules_img", version = "0.3.5")
 
+git_override(
+    module_name = "rules_dotnet",
+    remote = "https://github.com/bazel-contrib/rules_dotnet.git",
+    commit = "f700e043f03b48ac489a70713b73e5b14cfe1871",
+)
+
 dotnet = use_extension("@rules_dotnet//dotnet:extensions.bzl", "dotnet")
 dotnet.toolchain(dotnet_version = "8.0.200")
 use_repo(dotnet, "dotnet_toolchains")

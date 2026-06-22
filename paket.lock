@@ -1,4 +1,5 @@
 STORAGE: NONE
+RESTRICTION: || (== net8.0) (== netstandard2.1)
 NUGET
   remote: https://api.nuget.org/v3/index.json
-    FSharp.Core (10.1.201)
+    FSharp.Core (10.1.301)

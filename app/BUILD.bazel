@@ -27,7 +27,7 @@ publish_binary(
 image_layer(
     name = "app_layer",
     srcs = {
-        "/app": ":app",
+        "/app": ":app_published",
     },
 )
 
