@@ -5,7 +5,7 @@ bazel_dep(name = "rules_img", version = "0.3.5")
 git_override(
     module_name = "rules_dotnet",
     remote = "https://github.com/bazel-contrib/rules_dotnet.git",
-    commit = "f700e043f03b48ac489a70713b73e5b14cfe1871",
+    commit = "63451d5772e28758460b57913c151278be79ce96",
 )
 
 dotnet = use_extension("@rules_dotnet//dotnet:extensions.bzl", "dotnet")
