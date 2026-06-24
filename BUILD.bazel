@@ -1,0 +1,26 @@
+_PLATFORMS = {
+    "linux_amd64": [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    "linux_arm64": [
+        "@platforms//os:linux",
+        "@platforms//cpu:arm64",
+    ],
+}
+
+[
+    [
+        config_setting(
+            name = "is_{}".format(name),
+            constraint_values = constraints,
+            visibility = ["//visibility:public"],
+        ),
+        platform(
+            name = name,
+            constraint_values = constraints,
+            visibility = ["//visibility:public"],
+        )
+    ]
+    for name, constraints in _PLATFORMS.items()
+]

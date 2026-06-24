@@ -12,9 +12,6 @@ Run the image:
 docker run --rm bazel/app:latest
 ```
 
-Observe that it has bundled a macOS application build:
-
 ```
-/app: line 35: /app.runfiles/rules_dotnet++dotnet+dotnet_aarch64-apple-darwin/dotnet: cannot execute binary file: Exec format error
-/app: line 35: /app.runfiles/rules_dotnet++dotnet+dotnet_aarch64-apple-darwin/dotnet: Success
+Hello from F#
 ```
